@@ -9,8 +9,10 @@ import me.capcom.smsgateway.modules.settings.get
 class WebhooksSettings(
     private val storage: KeyValueStorage,
 ) : Exporter, Importer {
+    // ZSMS : par défaut, les webhooks n'attendent pas Internet, car CADM est sur
+    // le réseau local, qui peut ne pas avoir d'accès à Internet (salle de crise).
     val internetRequired: Boolean
-        get() = storage.get<Boolean>(INTERNET_REQUIRED) ?: true
+        get() = storage.get<Boolean>(INTERNET_REQUIRED) ?: false
 
     val retryCount: Int
         get() = storage.get<Int>(RETRY_COUNT) ?: 15
@@ -41,7 +43,7 @@ class WebhooksSettings(
             when (key) {
                 INTERNET_REQUIRED -> {
                     val newValue = value?.toString()?.toBoolean()
-                    val changed = this.internetRequired != (newValue ?: true)
+                    val changed = this.internetRequired != (newValue ?: false)
 
                     storage.set(key, newValue)
 

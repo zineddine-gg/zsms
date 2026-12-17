@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    ZSMS : réglages réseau (modifié par ZSMS, basé sur SMS Gate, Apache 2.0).
+    - http en clair autorisé, car CADM tourne sur un PC du réseau local sans https.
+      L'appli n'accepte une adresse http pour les webhooks que si elle est privée
+      (10.x, 172.16-31.x, 192.168.x, 127.0.0.1) : voir WebHooksService.replace.
+    - Le certificat racine « SMS Gate Cloud » n'est plus de confiance : il servait
+      seulement au serveur cloud, retiré de ZSMS.
+-->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="user" />
             <certificates src="system" />
-            <certificates src="@raw/ca" />
         </trust-anchors>
     </base-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">127.0.0.1</domain>
-    </domain-config>
 </network-security-config>

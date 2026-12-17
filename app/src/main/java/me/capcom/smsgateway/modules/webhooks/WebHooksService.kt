@@ -1,7 +1,6 @@
 package me.capcom.smsgateway.modules.webhooks
 
 import android.content.Context
-import android.webkit.URLUtil
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils
 import me.capcom.smsgateway.R
 import me.capcom.smsgateway.domain.EntitySource
@@ -21,7 +20,6 @@ import me.capcom.smsgateway.modules.webhooks.workers.SendWebhookWorker
 import me.capcom.smsgateway.modules.webhooks.workers.WebhookQueueProcessorWorker
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
-import java.net.URL
 
 class WebHooksService(
     private val webHooksDao: WebHooksDao,
@@ -77,16 +75,10 @@ class WebHooksService(
     }
 
     fun replace(source: EntitySource, webHook: WebHookDTO): WebHookDTO {
-        val isHttps = URLUtil.isHttpsUrl(webHook.url)
-        val isHttp = URLUtil.isHttpUrl(webHook.url)
-        val isLocalhost = isHttp && URL(webHook.url).host == "127.0.0.1"
-
-        val isValidUrl = isHttps ||
-                (BuildHelper.isInsecureVersion && isHttp) ||
-                isLocalhost
-
-        if (!isValidUrl) {
-            throw IllegalArgumentException("url must start with https:// or http://127.0.0.1")
+        // ZSMS : http:// accepté aussi vers une adresse privée du réseau local
+        // (CADM sur le Wi-Fi), jamais vers Internet. Voir WebhookUrlPolicy.
+        if (!WebhookUrlPolicy.isAllowed(webHook.url, BuildHelper.isInsecureVersion)) {
+            throw IllegalArgumentException(WebhookUrlPolicy.ERROR_MESSAGE)
         }
         
         if (webHook.event !in WebHookEvent.values()) {
