@@ -8,7 +8,9 @@ import java.net.URI
  * - https:// : toujours accepté, comme dans SMS Gate.
  * - http:// : accepté seulement vers une adresse IPv4 privée du réseau local
  *   (10.x.x.x, 172.16.x.x à 172.31.x.x, 192.168.x.x) ou vers le téléphone
- *   lui-même (127.x.x.x, localhost). C'est ce qui permet d'envoyer l'état
+ *   lui-même (127.x.x.x, localhost), ou vers une adresse 100.64.x.x à 100.127.x.x
+ *   (réseau privé Headscale/Tailscale, 100.64.0.0/10), pour joindre CADM à distance
+ *   par un tunnel chiffré. C'est ce qui permet d'envoyer l'état
  *   des SMS à CADM sur le Wi-Fi, par exemple http://192.168.1.20:8000/api/sms/etat,
  *   sans jamais envoyer un webhook en clair vers Internet.
  * - Les versions « insecure » acceptent tout http://, comme dans SMS Gate.
@@ -18,7 +20,7 @@ import java.net.URI
 object WebhookUrlPolicy {
     const val ERROR_MESSAGE =
         "url must start with https:// or be http:// to a private local address " +
-                "(10.x.x.x, 172.16-31.x.x, 192.168.x.x, 127.0.0.1)"
+                "(10.x.x.x, 172.16-31.x.x, 192.168.x.x, 100.64-127.x.x, 127.0.0.1)"
 
     fun isAllowed(url: String, insecureBuild: Boolean = false): Boolean {
         val uri = try {
@@ -54,6 +56,7 @@ object WebhookUrlPolicy {
             a == 10 -> true
             a == 172 && b in 16..31 -> true
             a == 192 && b == 168 -> true
+            a == 100 && b in 64..127 -> true // Headscale / Tailscale (100.64.0.0/10)
             else -> false
         }
     }

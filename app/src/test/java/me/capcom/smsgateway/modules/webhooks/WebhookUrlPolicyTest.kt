@@ -44,4 +44,12 @@ class WebhookUrlPolicyTest {
     fun `version insecure accepte tout http comme SMS Gate`() {
         assertTrue(WebhookUrlPolicy.isAllowed("http://example.com/hook", insecureBuild = true))
     }
+
+    @Test
+    fun `http vers CADM par le tunnel Headscale est accepte, pas au dela`() {
+        assertTrue(WebhookUrlPolicy.isAllowed("http://100.64.0.1:8000/api/sms/etat"))
+        assertTrue(WebhookUrlPolicy.isAllowed("http://100.127.255.254:8000/api/sms/etat"))
+        assertFalse(WebhookUrlPolicy.isAllowed("http://100.63.255.255:8000/api/sms/etat"))
+        assertFalse(WebhookUrlPolicy.isAllowed("http://100.128.0.1:8000/api/sms/etat"))
+    }
 }

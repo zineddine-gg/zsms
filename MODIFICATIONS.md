@@ -14,7 +14,8 @@ Chaque fichier modifié porte aussi la mention « Modifié par ZSMS » en tête
    10 SMS par minute par défaut. Sans réseau mobile, les SMS restent dans la file et
    l'appli réessaie toutes les minutes.
 3. **Accusés vers CADM** : les webhooks (parti, reçu, échoué) peuvent aller en http
-   vers une adresse du réseau local, sans connexion Internet.
+   vers une adresse du réseau local ou du réseau privé Headscale (100.64.0.0/10),
+   sans connexion Internet.
 4. **Clé de l'API locale** : mot de passe de 24 caractères (16 minimum), comparaison
    à temps constant, et blocage d'une adresse 5 minutes après 5 essais ratés.
 5. **Nom et icône** : ZSMS, nouvelle icône, identifiant `dz.zineddine.zsms`,
