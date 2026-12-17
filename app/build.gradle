@@ -2,7 +2,6 @@ plugins {
     id 'com.android.application'
     id 'kotlin-android'
     id 'com.google.devtools.ksp'
-    id 'com.google.gms.google-services'
 }
 
 ksp {
@@ -13,7 +12,8 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "me.capcom.smsgateway"
+        // ZSMS : identifiant propre, pour s'installer à côté de SMS Gate sans le remplacer.
+        applicationId "dz.zineddine.zsms"
         minSdk 23
         targetSdk 33
         versionCode 1
@@ -24,9 +24,14 @@ android {
     buildFeatures {
         viewBinding true
     }
+    // ZSMS : la clé de signature vient seulement des variables d'environnement.
+    // Sans clé fournie, la version « release » est signée avec la clé de debug
+    // (installable sur le téléphone, mais pas publiable sur le Play Store).
+    def zsmsKeystore = file("keystore.jks")
+    def zsmsHasKey = zsmsKeystore.exists() && System.getenv("SIGNING_STORE_PASSWORD") != null
     signingConfigs {
         release {
-            storeFile file("keystore.jks")
+            storeFile zsmsKeystore
             storePassword System.getenv("SIGNING_STORE_PASSWORD")
             keyAlias System.getenv("SIGNING_KEY_ALIAS")
             keyPassword System.getenv("SIGNING_KEY_PASSWORD")
@@ -45,13 +50,13 @@ android {
         insecure {
             initWith debug
             debuggable true
-            signingConfig signingConfigs.release
+            signingConfig zsmsHasKey ? signingConfigs.release : signingConfigs.debug
             manifestPlaceholders = [networkSecurityConfig: "@xml/network_security_config_insecure"]
         }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            signingConfig zsmsHasKey ? signingConfigs.release : signingConfigs.debug
             manifestPlaceholders = [networkSecurityConfig: "@xml/network_security_config"]
         }
     }
@@ -112,7 +117,6 @@ dependencies {
     implementation("io.ktor:ktor-client-okhttp:$ktor_version")
 
     implementation("com.squareup.okhttp3:okhttp:$okhttp_version")
-    implementation("com.squareup.okhttp3:okhttp-sse:$okhttp_version")
 
     // Kotlin + coroutines
     implementation "androidx.work:work-runtime-ktx:$work_version"
@@ -132,10 +136,6 @@ dependencies {
 
     implementation("androidx.room:room-ktx:$room_version")
     ksp("androidx.room:room-compiler:$room_version")
-
-    // Import the Firebase BoM
-    implementation platform('com.google.firebase:firebase-bom:34.15.0')
-    implementation 'com.google.firebase:firebase-messaging'
 
     implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.22'
 
