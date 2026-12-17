@@ -78,7 +78,7 @@ class WebService : Service() {
         ) {
             install(Authentication) {
                 basic("auth-basic") {
-                    realm = "Access to SMS Gateway"
+                    realm = "Access to ZSMS"
                     validate { credentials ->
                         when {
                             credentials.name == username
@@ -91,7 +91,7 @@ class WebService : Service() {
                     }
                 }
                 jwt("auth-jwt") {
-                    realm = "Access to SMS Gateway"
+                    realm = "Access to ZSMS"
                     verifier { jwtService.verifier() }
                     validate { credential ->
                         val tokenId = credential.payload.id ?: return@validate null

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ZSMS : icône pour Android 6 à 7.1 (avant les icônes adaptatives). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00695C"
+        android:pathData="M54,4 A50,50 0 1,1 53.99,4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34 H74 V42 L47,66 H74 V74 H34 V66 L61,42 H34 Z" />
+</vector>

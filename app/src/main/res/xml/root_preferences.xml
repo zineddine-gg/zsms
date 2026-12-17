@@ -84,6 +84,13 @@
             app:icon="@drawable/ic_info"
             app:persistent="false"
             app:selectable="false" />
+        <Preference
+            android:key="transient.based_on"
+            android:summary="@string/zsms_based_on_summary"
+            android:title="@string/zsms_based_on_title"
+            app:icon="@drawable/ic_info"
+            app:persistent="false"
+            app:selectable="false" />
     </PreferenceCategory>
 
 </PreferenceScreen>

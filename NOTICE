@@ -1,0 +1,14 @@
+ZSMS
+Version modifiée de SMS Gate (SMS Gateway for Android).
+
+Ce produit contient du logiciel développé par le projet SMS Gate :
+  SMS Gateway for Android - https://github.com/capcom6/android-sms-gateway
+  Auteur : capcom6 et les contributeurs du projet SMS Gate
+  Version d'origine : v1.80.1 (commit d157f33)
+  Licence : Apache License 2.0 (voir le fichier LICENSE)
+
+Modifications faites pour ZSMS : voir MODIFICATIONS.md.
+Les fichiers modifiés portent une note « Modifié par ZSMS ».
+
+« SMS Gate » est le nom du projet d'origine. ZSMS n'est ni affilié à
+ce projet ni soutenu par lui.
