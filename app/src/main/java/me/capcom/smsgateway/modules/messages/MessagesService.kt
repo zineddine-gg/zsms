@@ -336,12 +336,27 @@ class MessagesService(
     }
 
     internal suspend fun sendPendingMessages() {
+        // ZSMS : heure du prochain essai quand le téléphone n'a pas de réseau.
+        var noServiceRetryAt: Long? = null
         try {
             var previousPriority = Message.PRIORITY_MIN
 
             while (true) {
                 val message = messages.getPending(settings.processingOrder) ?: return
                 delay(1L)
+
+                // ZSMS : sans réseau mobile, on garde le SMS dans la file (il reste
+                // « en attente ») et on réessaie plus tard, au lieu de le faire échouer.
+                if (!CellService.isAvailable(context)) {
+                    logsService.insert(
+                        LogEntry.Priority.INFO,
+                        MODULE_NAME,
+                        "No mobile network: messages kept in queue, retry later",
+                        mapOf("retryInMs" to CellService.RETRY_DELAY_MS)
+                    )
+                    noServiceRetryAt = System.currentTimeMillis() + CellService.RETRY_DELAY_MS
+                    return
+                }
 
                 val priority = message.params.priority ?: Message.PRIORITY_DEFAULT
 
@@ -384,7 +399,16 @@ class MessagesService(
                 synchronized(sendWorkerLock) {
                     // After processing all pending messages, check if there are any scheduled messages for the future
                     val nextScheduledTime = dao.nextScheduledTime() ?: 0
-                    if (nextScheduledTime > System.currentTimeMillis()) {
+                    val retryAt = noServiceRetryAt
+                    if (retryAt != null) {
+                        // ZSMS : pas de réseau, on relance l'envoi plus tard.
+                        val nextRun = if (nextScheduledTime > System.currentTimeMillis()) {
+                            minOf(nextScheduledTime, retryAt)
+                        } else {
+                            retryAt
+                        }
+                        SendMessagesWorker.start(context, true, nextRun)
+                    } else if (nextScheduledTime > System.currentTimeMillis()) {
                         SendMessagesWorker.start(context, true, nextScheduledTime)
                     }
                 }
