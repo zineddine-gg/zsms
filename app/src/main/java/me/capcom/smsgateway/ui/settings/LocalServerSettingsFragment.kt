@@ -56,8 +56,9 @@ class LocalServerSettingsFragment : BasePreferenceFragment() {
         }
         findPreference<EditTextPreference>("localserver.PASSWORD")?.setOnPreferenceChangeListener { _, newValue ->
             val value = newValue as? String
-            if ((value?.length ?: 0) < 8) {
-                showToast(getString(R.string.password_must_be_at_least_8_characters))
+            // ZSMS : 16 caractères minimum pour la clé de l'API locale.
+            if ((value?.length ?: 0) < LocalServerSettings.MIN_PASSWORD_LENGTH) {
+                showToast(getString(R.string.password_must_be_at_least_16_characters))
                 return@setOnPreferenceChangeListener false
             }
 

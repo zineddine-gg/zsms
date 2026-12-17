@@ -79,7 +79,6 @@
     <string name="passphrase">Passphrase</string>
     <string name="password_changed_successfully">Password changed successfully</string>
     <string name="password_must_be_at_least_14_characters">Password must be at least 14 characters</string>
-    <string name="password_must_be_at_least_8_characters">Password must be at least 8 characters</string>
     <string name="password">Password</string>
     <string name="password_hidden" translatable="false">••••••••</string>
     <string name="period">Period</string>
@@ -219,4 +218,5 @@
     <string name="unregister_device">Unregister device</string>
     <string name="confirm_unregister_device">Are you sure you want to unregister this device?
         You will need to sign up or sign in again to use the cloud server.</string>
+    <string name="password_must_be_at_least_16_characters">Password must be at least 16 characters</string>
 </resources>

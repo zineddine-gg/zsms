@@ -39,6 +39,7 @@ import me.capcom.smsgateway.extensions.configure
 import me.capcom.smsgateway.modules.health.HealthService
 import me.capcom.smsgateway.modules.health.domain.Status
 import me.capcom.smsgateway.modules.localserver.auth.JwtService
+import me.capcom.smsgateway.modules.localserver.auth.LoginGuard
 import me.capcom.smsgateway.modules.localserver.routes.AuthRoutes
 import me.capcom.smsgateway.modules.localserver.routes.DeviceRoutes
 import me.capcom.smsgateway.modules.localserver.routes.DocsRoutes
@@ -79,12 +80,16 @@ class WebService : Service() {
             install(Authentication) {
                 basic("auth-basic") {
                     realm = "Access to ZSMS"
+                    // ZSMS : comparaison à temps constant et blocage après 5 essais ratés.
                     validate { credentials ->
                         when {
-                            credentials.name == username
-                                    && credentials.password == password -> UserIdPrincipal(
-                                credentials.name
-                            )
+                            loginGuard.check(
+                                request.local.remoteHost,
+                                credentials.name,
+                                credentials.password,
+                                username,
+                                password,
+                            ) -> UserIdPrincipal(credentials.name)
 
                             else -> null
                         }
@@ -199,6 +204,7 @@ class WebService : Service() {
     private val port = settings.port
     private val username = settings.username
     private val password = settings.password
+    private val loginGuard = LoginGuard()
 
     override fun onCreate() {
         super.onCreate()

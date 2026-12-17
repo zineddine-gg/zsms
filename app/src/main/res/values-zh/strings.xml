@@ -60,7 +60,6 @@
     <string name="passphrase">密码短语</string>
     <string name="password_changed_successfully">密码修改成功</string>
     <string name="password_must_be_at_least_14_characters">密码长度至少 14 个字符</string>
-    <string name="password_must_be_at_least_8_characters">密码长度至少 8 个字符</string>
     <string name="password">密码</string>
     <string name="period">周期</string>
     <string name="ping_service_is_active">心跳服务已激活</string>
@@ -171,4 +170,5 @@
     <string name="webhook_queue_label_payload">负载</string>
     <string name="webhook_queue_payload_unavailable">负载不可用</string>
     <string name="webhook_queue_no_error">无</string>
+    <string name="password_must_be_at_least_16_characters">密码长度至少 16 个字符</string>
 </resources>

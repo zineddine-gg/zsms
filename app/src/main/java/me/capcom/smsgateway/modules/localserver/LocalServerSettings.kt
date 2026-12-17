@@ -26,7 +26,7 @@ class LocalServerSettings(
             ?: NanoIdUtils.randomNanoId(
                 NanoIdUtils.DEFAULT_NUMBER_GENERATOR,
                 NanoIdUtils.DEFAULT_ALPHABET,
-                8
+                DEFAULT_PASSWORD_LENGTH
             ).also { storage.set(PASSWORD, it) }
 
 
@@ -51,6 +51,10 @@ class LocalServerSettings(
     }
 
     companion object {
+        // ZSMS : clé de l'API locale plus longue (24 caractères au lieu de 8).
+        const val DEFAULT_PASSWORD_LENGTH = 24
+        const val MIN_PASSWORD_LENGTH = 16
+
         private const val ENABLED = "ENABLED"
 
         private const val DEVICE_ID = "DEVICE_ID"
