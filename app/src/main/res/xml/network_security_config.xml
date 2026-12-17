@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- Modifié par ZSMS (2026), basé sur SMS Gate (capcom6/android-sms-gateway, Apache 2.0). Voir MODIFICATIONS.md. -->
 <!--
     ZSMS : réglages réseau (modifié par ZSMS, basé sur SMS Gate, Apache 2.0).
     - http en clair autorisé, car CADM tourne sur un PC du réseau local sans https.

@@ -1,3 +1,4 @@
+<!-- Modifié par ZSMS (2026), basé sur SMS Gate (capcom6/android-sms-gateway, Apache 2.0). Voir MODIFICATIONS.md. -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <Preference

@@ -1,3 +1,4 @@
+<!-- Modifié par ZSMS (2026), basé sur SMS Gate (capcom6/android-sms-gateway, Apache 2.0). Voir MODIFICATIONS.md. -->
 <resources>
     <string name="address_is">العنوان هو %1$s</string>
     <string name="api_url_private_token_credentials_etc">رابط API، الرمز الخاص، بيانات الاعتماد،
