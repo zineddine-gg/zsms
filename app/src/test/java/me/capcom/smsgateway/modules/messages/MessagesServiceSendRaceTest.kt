@@ -69,6 +69,10 @@ internal class MessagesServiceSendRaceTest {
             )
         }
 
+        // ZSMS : l'ordre par défaut est FIFO ; la course testée ici ne dépend pas
+        // de l'ordre, donc on sert la même file. Modifié par ZSMS.
+        override fun getPendingFifo(now: Date): MessageWithRecipients? = getPendingLifo(now)
+
         override fun get(id: String): MessageWithRecipients? {
             // The first dao.get in the whole scenario is worker A's state
             // re-check, reached while A holds the send mutex: park A there.

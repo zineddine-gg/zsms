@@ -19,7 +19,7 @@
 
     <PreferenceCategory app:title="@string/processing">
         <DropDownPreference
-            android:defaultValue="LIFO"
+            android:defaultValue="FIFO"
             android:entries="@array/processing_order_titles"
             android:entryValues="@array/processing_order_values"
             android:key="messages.processing_order"
@@ -45,7 +45,7 @@
 
     <PreferenceCategory app:title="@string/limits">
         <DropDownPreference
-            android:defaultValue="Disabled"
+            android:defaultValue="PerMinute"
             android:entries="@array/limit_periods_titles"
             android:entryValues="@array/limit_periods_values"
             android:icon="@drawable/ic_period"
@@ -53,7 +53,7 @@
             app:title="@string/period"
             app:useSimpleSummaryProvider="true" />
         <EditTextPreference
-            android:defaultValue="0"
+            android:defaultValue="10"
             android:icon="@drawable/ic_send"
             android:key="messages.limit_value"
             app:title="@string/messages_count"

@@ -47,10 +47,12 @@ class MessagesSettings(
 
     val limitEnabled: Boolean
         get() = limitValue > 0 && limitPeriod != Period.Disabled
+    // ZSMS : limite de débit active par défaut (DEFAULT_LIMIT_VALUE SMS par minute),
+    // pour que l'opérateur ne bloque pas la ligne. Réglable dans Réglages > Messages.
     val limitPeriod: Period
-        get() = storage.get<Period>(LIMIT_PERIOD) ?: Period.Disabled
+        get() = storage.get<Period>(LIMIT_PERIOD) ?: DEFAULT_LIMIT_PERIOD
     val limitValue: Int
-        get() = storage.get(LIMIT_VALUE) ?: 0
+        get() = storage.get(LIMIT_VALUE) ?: DEFAULT_LIMIT_VALUE
 
     val simSelectionMode: SimSelectionMode
         get() = storage.get<SimSelectionMode>(SIM_SELECTION_MODE) ?: SimSelectionMode.OSDefault
@@ -59,7 +61,8 @@ class MessagesSettings(
         get() = storage.get<Int?>(LOG_LIFETIME_DAYS)?.takeIf { it > 0 }
 
     val processingOrder: ProcessingOrder
-        get() = storage.get<ProcessingOrder>(PROCESSING_ORDER) ?: ProcessingOrder.LIFO
+        // ZSMS : par défaut, les SMS partent dans leur ordre d'arrivée (le plus ancien d'abord).
+        get() = storage.get<ProcessingOrder>(PROCESSING_ORDER) ?: DEFAULT_PROCESSING_ORDER
 
     val workHoursEnabled: Boolean
         get() = storage.get<Boolean>(WORK_HOURS_ENABLED) ?: false
@@ -150,6 +153,11 @@ class MessagesSettings(
     }
 
     companion object {
+        // ZSMS : valeurs par défaut (SMS Gate : LIFO et pas de limite).
+        val DEFAULT_PROCESSING_ORDER = ProcessingOrder.FIFO
+        val DEFAULT_LIMIT_PERIOD = Period.PerMinute
+        const val DEFAULT_LIMIT_VALUE = 10
+
         private const val VERSION_CODE = 1
         private const val VERSION = "version"
 
